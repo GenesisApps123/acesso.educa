@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acesso.educa. | Gestão Escolar e Chamada Inteligente</title>
+  
+  <!-- Fontes Google: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js para gráficos de desempenho -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --navy: #1A346B;
+      --teal: #008B84;
+      --gold: #F0A31A;
+      --bg-white: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover img {
+      transform: scale(1.06);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-outline {
+      background: var(--bg-white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #12254d;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(26, 52, 107, 0.2);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .btn-teal:hover {
+      background: #00736d;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 139, 132, 0.22);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(240, 163, 26, 0.12);
+      color: #b87700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      color: var(--teal);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .platforms-tag {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .platforms-tag span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Animação da Logo no Hero */
+    .hero-logo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 2rem;
+    }
+
+    .logo-ring {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      border: 2px dashed rgba(0, 139, 132, 0.25);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .logo-animated {
+      width: 260px;
+      max-width: 100%;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      animation: floatLogo 4s ease-in-out infinite;
+      filter: drop-shadow(0 12px 24px rgba(26, 52, 107, 0.08));
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Seção de Ferramentas */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tool-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: all 0.25s ease;
+    }
+
+    .tool-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .icon-navy { background: rgba(26, 52, 107, 0.1); color: var(--navy); }
+    .icon-teal { background: rgba(0, 139, 132, 0.12); color: var(--teal); }
+    .icon-gold { background: rgba(240, 163, 26, 0.15); color: #c48000; }
+
+    .tool-card h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .tool-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Seção de Desempenho e Gráficos */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .stat-value.teal { color: var(--teal); }
+    .stat-value.gold { color: var(--gold); }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .chart-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .chart-card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    /* Hierarquia de Acesso */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .role-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: var(--bg-white);
+    }
+
+    .role-card.teal { border-top-color: var(--teal); }
+    .role-card.gold { border-top-color: var(--gold); }
+
+    .role-card h4 {
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .role-card ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .role-card li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--bg-white);
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 2.5rem;
+      }
+      .hero p {
+        margin: 0 auto 2rem;
+      }
+      .hero-buttons, .platforms-tag {
+        justify-content: center;
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho e Navegação -->
+  <header>
+    <nav class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Logo Acesso.educa." />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#ferramentas">Ferramentas</a></li>
+        <li><a href="#desempenho">Desempenho</a></li>
+        <li><a href="#hierarquia">Hierarquia</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#hierarquia" class="btn btn-outline">Portal dos Pais</a>
+        <a href="#ferramentas" class="btn btn-primary">Acessar Sistema</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Seção Principal (Hero) -->
+  <section class="hero">
+    <div>
+      <div class="badge">
+        <i data-lucide="sparkles" size="16"></i>
+        Plataforma Web + App Android
+      </div>
+      <h1>Chamada escolar automática com <span>precisão e autonomia</span>.</h1>
+      <p>
+        O <strong>Acesso.educa.</strong> automatiza a presença dos alunos por Código de Barras, QR Code ou Reconhecimento Facial, integra notas e envio de PDFs pelos professores e mantém os pais informados em tempo real.
+      </p>
+      <div class="hero-buttons">
+        <a href="#ferramentas" class="btn btn-teal">
+          <i data-lucide="qr-code" size="18"></i>
+          Testar Chamada Inteligente
+        </a>
+        <a href="#desempenho" class="btn btn-outline">
+          <i data-lucide="bar-chart-3" size="18"></i>
+          Ver Indicadores
+        </a>
+      </div>
+      <div class="platforms-tag">
+        <span><i data-lucide="smartphone" size="16" color="#008B84"></i> App Android (Modo Offline)</span>
+        <span><i data-lucide="globe" size="16" color="#1A346B"></i> Painel Web Completo</span>
+      </div>
+    </div>
+
+    <div class="hero-logo-box">
+      <div class="logo-ring"></div>
+      <img src="logo.png" alt="Acesso.educa." class="logo-animated" />
+    </div>
+  </section>
+
+  <!-- Ferramentas do Sistema -->
+  <section id="ferramentas" class="section">
+    <div class="section-header">
+      <h2>Ferramentas Integradas</h2>
+      <p>Tudo o que a escola precisa para eliminar o papel, agilizar a portaria e dar transparência às famílias.</p>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="icon-box icon-teal"><i data-lucide="scan-face"></i></div>
+        <h3>Chamada Automática</h3>
+        <p>Leitura instantânea via Código de Barras, QR Code ou Reconhecimento Facial na portaria e em sala de aula.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="icon-box icon-navy"><i data-lucide="graduation-cap"></i></div>
+        <h3>Lançamento de Notas</h3>
+        <p>Planilha interativa por bimestre ou trimestre com cálculo automático de médias e autonomia total de edição.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="icon-box icon-gold"><i data-lucide="file-text"></i></div>
+        <h3>Envio de PDFs</h3>
+        <p>Professores publicam apostilas, atividades e comunicados organizados por turma para download imediato.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="icon-box icon-teal"><i data-lucide="bell-ring"></i></div>
+        <h3>Portal dos Pais</h3>
+        <p>Acompanhamento de faltas, justificativas, boletim escolar e notificações em tempo real no Android e Web.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gráficos de Desempenho -->
+  <section id="desempenho" class="section">
+    <div class="section-header">
+      <h2>Desempenho e Confiabilidade</h2>
+      <p>Indicadores reais de eficiência operacional após a implantação do Acesso.educa.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-value teal">99,4%</div>
+        <div class="stat-label">Precisão na leitura facial e QR</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">1,2s</div>
+        <div class="stat-label">Tempo médio de registro por aluno</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value gold">100%</div>
+        <div class="stat-label">Autonomia de edição com auditoria</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value teal">-85%</div>
+        <div class="stat-label">Redução de filas na entrada</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Frequência Mensal Registrada (%)</h3>
+        <canvas id="attendanceChart" height="160"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Métodos de Chamada Utilizados</h3>
+        <canvas id="methodsChart" height="210"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Níveis de Hierarquia -->
+  <section id="hierarquia" class="section">
+    <div class="section-header">
+      <h2>Hierarquia e Autonomia</h2>
+      <p>Cada perfil acessa exatamente o que precisa, com segurança e registro de alterações.</p>
+    </div>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <h4>Administrador</h4>
+        <ul>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Autonomia total do sistema</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Gestão de turmas e usuários</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Acesso ao log de auditoria</li>
+        </ul>
+      </div>
+
+      <div class="role-card teal">
+        <h4>Operador (Portaria/Secretaria)</h4>
+        <ul>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Chamada via QR, Barras ou Facial</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Alterar falta e presença</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Operação offline no Android</li>
+        </ul>
+      </div>
+
+      <div class="role-card gold">
+        <h4>Professor</h4>
+        <ul>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Editar presenças das suas turmas</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Lançar e ajustar notas</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Enviar materiais em PDF</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <h4>Pai / Responsável</h4>
+        <ul>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Visualizar faltas dos filhos</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Consultar boletim e notas</li>
+          <li><i data-lucide="check" size="16" color="#008B84"></i> Baixar PDFs das aulas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Acesso.educa.</strong> — Sistema de Gestão Escolar e Chamada Inteligente. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Scripts de Ícones e Gráficos -->
+  <script>
+    lucide.createIcons();
+
+    // Gráfico de Frequência Mensal
+    const ctxAttendance = document.getElementById('attendanceChart').getContext('2d');
+    new Chart(ctxAttendance, {
+      type: 'line',
+      data: {
+        labels: ['Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Ago', 'Set', 'Out'],
+        datasets: [
+          {
+            label: 'Presença Automática (%)',
+            data: [91, 93, 94, 95, 96, 95, 97, 98],
+            borderColor: '#008B84',
+            backgroundColor: 'rgba(0, 139, 132, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.35
+          },
+          {
+            label: 'Meta Escolar (%)',
+            data: [90, 90, 90, 90, 90, 90, 90, 90],
+            borderColor: '#F0A31A',
+            borderDash: [6, 6],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        },
+        scales: {
+          y: { min: 80, max: 100 }
+        }
+      }
+    });
+
+    // Gráfico de Métodos de Chamada
+    const ctxMethods = document.getElementById('methodsChart').getContext('2d');
+    new Chart(ctxMethods, {
+      type: 'doughnut',
+      data: {
+        labels: ['QR Code', 'Reconhecimento Facial', 'Código de Barras', 'Manual (Operador)'],
+        datasets: [{
+          data: [45, 35, 15, 5],
+          backgroundColor: ['#1A346B', '#008B84', '#F0A31A', '#CBD5E1'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        },
+        cutout: '65%'
+      }
+    });
+  </script>
+</body>
+</html>
